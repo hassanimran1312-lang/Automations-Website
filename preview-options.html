@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Animation Options</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000d1a; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1rem 4rem;
+      gap: 2rem;
+    }
+    h1 {
+      font-size: 1rem; font-weight: 400; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(0,200,255,0.7);
+      margin-top: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%; max-width: 1200px;
+    }
+    .panel {
+      position: relative;
+      border: 1px solid rgba(0,200,255,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      height: 380px;
+      background: #000d1a;
+      display: flex; flex-direction: column;
+    }
+    .panel-bg {
+      position: absolute; inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .panel-content {
+      position: relative; z-index: 1;
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    .panel-label {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(0,200,255,0.6);
+    }
+    .panel-title { font-size: 1.5rem; font-weight: 300; }
+    .panel-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; max-width: 26ch; }
+    .panel-footer {
+      position: relative; z-index: 1;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(0,200,255,0.08);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0,13,26,0.6);
+    }
+    .tag {
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .pill {
+      font-size: 0.68rem; padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(0,200,255,0.3); border-radius: 999px;
+      color: rgba(0,200,255,0.7);
+    }
+
+    /* ─── OPTION A: Particle Network ─── */
+    #canvas-a { width: 100%; height: 100%; display: block; }
+
+    /* ─── OPTION B: Aurora Blobs ─── */
+    .aurora-wrap {
+      position: absolute; inset: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+    .blob-1 {
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(0,100,180,0.55), transparent 70%);
+      top: -60px; left: -60px;
+      animation: drift-1 18s ease-in-out infinite alternate;
+    }
+    .blob-2 {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(0,180,200,0.4), transparent 70%);
+      bottom: -40px; right: -40px;
+      animation: drift-2 22s ease-in-out infinite alternate;
+    }
+    .blob-3 {
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(0,80,160,0.35), transparent 70%);
+      top: 40%; left: 40%;
+      animation: drift-3 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift-1 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(80px, 60px); }
+    }
+    @keyframes drift-2 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-60px, -80px); }
+    }
+    @keyframes drift-3 {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-40px, 30px) scale(1.3); }
+    }
+
+    /* ─── OPTION C: Digital Rain ─── */
+    #canvas-c { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+
+  <h1>Background Animation — Pick One</h1>
+
+  <div class="grid">
+
+    <!-- ── Option A ── -->
+    <div class="panel">
+      <div class="panel-bg">
+        <canvas id="canvas-a"></canvas>
+      </div>
+      <div class="panel-content">
+        <span class="panel-label">Option A</span>
+        <p class="panel-title">Particle Network</p>
+        <p class="panel-desc">Glowing cyan dots drifting slowly, connected by faint lines when close. Matches the site's accent colour.</p>
+      </div>
+      <div class="panel-footer">
+        <span class="tag">Canvas · Vanilla JS</span>
+        <span class="pill">Low risk</span>
+      </div>
+    </div>
+
+    <!-- ── Option B ── -->
+    <div class="panel">
+      <div class="panel-bg aurora-wrap">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+      <div class="panel-content">
+        <span class="panel-label">Option B</span>
+        <p class="panel-title">Aurora Blobs</p>
+        <p class="panel-desc">Slow-drifting radial glows in deep teal and blue. Zero JS — pure CSS animation. Very clean and safe.</p>
+      </div>
+      <div class="panel-footer">
+        <span class="tag">CSS only · No canvas</span>
+        <span class="pill">Safest</span>
+      </div>
+    </div>
+
+    <!-- ── Option C ── -->
+    <div class="panel">
+      <div class="panel-bg">
+        <canvas id="canvas-c"></canvas>
+      </div>
+      <div class="panel-content">
+        <span class="panel-label">Option C</span>
+        <p class="panel-title">Digital Rain</p>
+        <p class="panel-desc">Faint columns of falling hex characters at very low opacity. Reads as texture — reinforces the AI/code aesthetic.</p>
+      </div>
+      <div class="panel-footer">
+        <span class="tag">Canvas · Vanilla JS</span>
+        <span class="pill">Medium risk</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Option A: Particle Network ──────────────────────────────────────────
+    (function() {
+      const canvas = document.getElementById('canvas-a');
+      const ctx = canvas.getContext('2d');
+      const COUNT = 40, LINK = 90;
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        canvas.width  = r.width  * devicePixelRatio;
+        canvas.height = r.height * devicePixelRatio;
+        canvas.style.width  = r.width  + 'px';
+        canvas.style.height = r.height + 'px';
+        ctx.scale(devicePixelRatio, devicePixelRatio);
+      }
+      resize();
+
+      const W = () => canvas.width  / devicePixelRatio;
+      const H = () => canvas.height / devicePixelRatio;
+
+      const pts = Array.from({ length: COUNT }, () => ({
+        x: Math.random() * W(), y: Math.random() * H(),
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+      }));
+
+      (function draw() {
+        requestAnimationFrame(draw);
+        ctx.clearRect(0, 0, W(), H());
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W()) p.vx *= -1;
+          if (p.y < 0 || p.y > H()) p.vy *= -1;
+        });
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+            const d  = Math.sqrt(dx*dx + dy*dy);
+            if (d < LINK) {
+              ctx.beginPath();
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[j].x, pts[j].y);
+              ctx.strokeStyle = `rgba(0,200,255,${(1 - d/LINK) * 0.45})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,200,255,0.8)';
+          ctx.fill();
+        });
+      })();
+    })();
+
+    // ── Option C: Digital Rain ───────────────────────────────────────────────
+    (function() {
+      const canvas = document.getElementById('canvas-c');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        canvas.width  = r.width  * devicePixelRatio;
+        canvas.height = r.height * devicePixelRatio;
+        canvas.style.width  = r.width  + 'px';
+        canvas.style.height = r.height + 'px';
+        ctx.scale(devicePixelRatio, devicePixelRatio);
+      }
+      resize();
+
+      const W = () => canvas.width  / devicePixelRatio;
+      const H = () => canvas.height / devicePixelRatio;
+
+      const FONT_SIZE = 13;
+      const chars     = '01アイウエオカキクケコABCDEF0123456789';
+      let   cols      = [];
+
+      function initCols() {
+        const count = Math.floor(W() / FONT_SIZE);
+        cols = Array.from({ length: count }, () => Math.random() * -H());
+      }
+      initCols();
+
+      (function draw() {
+        requestAnimationFrame(draw);
+        ctx.fillStyle = 'rgba(0,13,26,0.18)';
+        ctx.fillRect(0, 0, W(), H());
+        ctx.font = `${FONT_SIZE}px monospace`;
+        cols.forEach((y, i) => {
+          const ch = chars[Math.floor(Math.random() * chars.length)];
+          const x  = i * FONT_SIZE;
+          // head: bright
+          ctx.fillStyle = 'rgba(0,220,255,0.55)';
+          ctx.fillText(ch, x, y);
+          // trail: fainter previous char
+          ctx.fillStyle = 'rgba(0,150,200,0.18)';
+          ctx.fillText(chars[Math.floor(Math.random() * chars.length)], x, y - FONT_SIZE);
+          cols[i] = y > H() + FONT_SIZE ? -FONT_SIZE * (2 + Math.random() * 15) : y + FONT_SIZE * 0.35;
+        });
+      })();
+    })();
+  </script>
+
+</body>
+</html>
